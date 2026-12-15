@@ -17,6 +17,6 @@
     "check:manual-labels": "node tools/check-manual-labels.js"
   },
   "devDependencies": {
-    "basic-ftp": "^5.0.5"
+    "basic-ftp": "^6.2.6"
   }
 }

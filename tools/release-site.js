@@ -467,7 +467,9 @@ async function uploadFiles(options, dependencies = {}) {
   if (declined) return { release, targets, declined: true };
   if (options.dryRun) return { release, targets };
 
-  const createClient = dependencies.createFtpClient || (() => new (require('basic-ftp').Client)(30000));
+  // 配布サーバーが PASV で制御接続と別のホストを返しても送れるよう、別ホストへのデータ接続を許す。
+  const createClient = dependencies.createFtpClient
+    || (() => new (require('basic-ftp').Client)(30000, { allowSeparateTransferHost: true }));
   const client = createClient();
   try {
     await client.access({ host: config.host, port: config.port, user: config.user, password: config.password, secure: config.secure });
